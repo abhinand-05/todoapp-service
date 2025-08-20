@@ -1,0 +1,25 @@
+<section class="container">
+    <app-task-form (create)="addTask($event)"></app-task-form>
+  
+    <div class="controls">
+      <div class="filters">
+        <button *ngFor="let f of filterOptions" (click)="setFilter(f)" [class.active]="filter===f">{{ f }}</button>
+      </div>
+      <div>
+        <button class="btn-clear" (click)="clearAll()">Clear All</button>
+      </div>
+    </div>
+  
+    <div class="list" *ngIf="tasks$ | async as tasks">
+      <div *ngIf="getFiltered(tasks).length === 0" class="empty">No tasks — add one!</div>
+  
+      <app-task-item
+        *ngFor="let t of getFiltered(tasks)"
+        [task]="t"
+        (toggle)="toggleTask($event)"
+        (delete)="deleteTask($event)"
+        (edit)="editTask($event)"
+      ></app-task-item>
+    </div>
+  </section>
+  

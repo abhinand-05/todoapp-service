@@ -1,0 +1,7 @@
+.container { max-width:760px; margin:24px auto; padding:16px; background:#fafafa; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.03); }
+.controls { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.filters button { margin-right:8px; padding:6px 10px; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.filters button.active { background:#2b7a78; color:#fff; border-color:#2b7a78; }
+.btn-clear { background:#ff6b6b; border:none; color:#fff; padding:8px 10px; border-radius:6px; cursor:pointer; }
+.list { margin-top:8px; }
+.empty { color:#666; padding:12px; text-align:center; }

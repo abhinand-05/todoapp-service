@@ -1,0 +1,19 @@
+<form class="form" (submit)="$event.preventDefault(); submit()">
+    <input
+      class="input"
+      placeholder="Task title"
+      [(ngModel)]="title"
+      name="title"
+      required
+      autocomplete="off"
+    />
+    <input
+      class="input"
+      placeholder="Description (optional)"
+      [(ngModel)]="description"
+      name="description"
+      autocomplete="off"
+    />
+    <button class="btn add" type="submit">Add</button>
+  </form>
+  

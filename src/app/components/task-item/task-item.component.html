@@ -1,0 +1,25 @@
+<div class="item">
+    <input type="checkbox" [checked]="task.completed" (change)="toggle.emit(task.id)" />
+  
+    <div class="content" *ngIf="!editing">
+      <div class="title" [class.completed]="task.completed">{{ task.title }}</div>
+      <div class="description" *ngIf="task.description">{{ task.description }}</div>
+      <div class="meta">
+        <small>{{ task.createdAt | date:'short' }}</small>
+        <small> • Priority: {{ task.meta?.priority ?? 'normal' }}</small>
+      </div>
+    </div>
+  
+    <div class="editor" *ngIf="editing">
+      <input [(ngModel)]="editTitle" />
+      <input [(ngModel)]="editDescription" />
+    </div>
+  
+    <div class="actions">
+      <button (click)="startEdit()" *ngIf="!editing">Edit</button>
+      <button (click)="saveEdit()" *ngIf="editing">Save</button>
+      <button (click)="cancelEdit()" *ngIf="editing">Cancel</button>
+      <button (click)="delete.emit(task.id)">Delete</button>
+    </div>
+  </div>
+  
